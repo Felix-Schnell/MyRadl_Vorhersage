@@ -32,9 +32,18 @@ FIELDNAMES = [
 
 
 def fetch_station_status() -> list[dict]:
-    response = requests.get(STATION_STATUS_URL, timeout=30)
-    response.raise_for_status()
-    return response.json()["data"]["stations"]
+    last_error = None
+    for attempt in range(3):
+        try:
+            response = requests.get(STATION_STATUS_URL, timeout=30)
+            response.raise_for_status()
+            return response.json()["data"]["stations"]
+        except requests.RequestException as exc:
+            last_error = exc
+            if attempt < 2:
+                logger.warning("Status-Abruf fehlgeschlagen (Versuch %d/3): %s", attempt + 1, exc)
+                time.sleep(5 * (attempt + 1))
+    raise last_error
 
 
 def append_rows(stations: list[dict], now: datetime) -> tuple[int, str]:
