@@ -41,7 +41,12 @@ def time_based_split(df: pd.DataFrame, test_hours: int = 24) -> tuple[pd.DataFra
 
 def train_horizon(train_df: pd.DataFrame, test_df: pd.DataFrame, horizon: int) -> dict:
     target_col = f"target_h{horizon}"
-    cols_needed = [*FEATURE_COLUMNS, target_col]
+    # "bikes_available" explizit mit aufnehmen: die Persistenz-Baseline braucht den
+    # aktuellen Stand, der aber bei zu alten Forward-Fills (siehe MAX_FFILL_GAP in
+    # features.py) auf NaN gesetzt wird, auch wenn Lag-Features aus frueheren Zeilen
+    # noch vorhanden sind. Ohne diese Spalte im dropna() rutschen solche Zeilen durch
+    # und mean_absolute_error() bricht mit "Input contains NaN" ab.
+    cols_needed = [*FEATURE_COLUMNS, target_col, "bikes_available"]
     train_h = train_df.dropna(subset=cols_needed)
     test_h = test_df.dropna(subset=cols_needed)
     # Nach dropna evtl. weiterhin object-dtype (z.B. Stationen fehlend in stations.csv,

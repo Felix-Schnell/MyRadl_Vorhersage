@@ -65,9 +65,18 @@ def fetch_weather(lat: float, lon: float) -> dict:
         "current": "temperature_2m,precipitation,weather_code,wind_speed_10m,relative_humidity_2m",
         "timezone": "UTC",
     }
-    response = requests.get(WEATHER_API_URL, params=params, timeout=30)
-    response.raise_for_status()
-    return response.json()["current"]
+    last_error = None
+    for attempt in range(3):
+        try:
+            response = requests.get(WEATHER_API_URL, params=params, timeout=30)
+            response.raise_for_status()
+            return response.json()["current"]
+        except requests.RequestException as exc:
+            last_error = exc
+            if attempt < 2:
+                logger.warning("Wetter-Abruf fehlgeschlagen (Versuch %d/3): %s", attempt + 1, exc)
+                time.sleep(5 * (attempt + 1))
+    raise last_error
 
 
 def append_row(current: dict, lat: float, lon: float, now: datetime) -> str:
