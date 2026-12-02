@@ -56,12 +56,11 @@ def train_horizon(train_df: pd.DataFrame, test_df: pd.DataFrame, horizon: int) -
     train_h = train_h.astype({c: bool for c in bool_cols})
     test_h = test_h.astype({c: bool for c in bool_cols})
 
-    if len(train_h) < 100 or len(test_h) == 0:
-        print(f"  h={horizon:>2d}h  zu wenige Zeilen ({len(train_h)} train / {len(test_h)} test), uebersprungen")
+    if len(train_h) < 100:
+        print(f"  h={horizon:>2d}h  zu wenige Trainingszeilen ({len(train_h)}), uebersprungen")
         return {}
 
     X_train, y_train = train_h[FEATURE_COLUMNS], train_h[target_col]
-    X_test, y_test = test_h[FEATURE_COLUMNS], test_h[target_col]
 
     model = xgb.XGBRegressor(
         objective="reg:quantileerror",
@@ -75,6 +74,22 @@ def train_horizon(train_df: pd.DataFrame, test_df: pd.DataFrame, horizon: int) -
         random_state=42,
     )
     model.fit(X_train, y_train)
+
+    ARTIFACTS_DIR.mkdir(exist_ok=True)
+    model.save_model(ARTIFACTS_DIR / f"xgb_h{horizon}.json")
+
+    result = {"horizon_hours": horizon, "train_rows": len(train_h), "test_rows": len(test_h)}
+
+    # Der Test-Zeitraum (letzte 24h) kann durch Collector-Luecken (siehe Retry-Logik in
+    # collector/*.py) zufaellig fast leer sein, obwohl genug Trainingsdaten da sind --
+    # das Modell wird trotzdem trainiert und gespeichert, nur die Evaluationsmetriken
+    # fuer diesen Lauf fehlen dann (kein "Input contains NaN"-Absturz mehr, kein
+    # geloeschtes Modell auf dem models-Branch).
+    if len(test_h) == 0:
+        print(f"  h={horizon:>2d}h  n_test=     0  keine Testzeilen, Metriken diesen Lauf uebersprungen")
+        return result
+
+    X_test, y_test = test_h[FEATURE_COLUMNS], test_h[target_col]
     pred = np.clip(model.predict(X_test), 0, None)  # Spalten: p10, p50, p90
     p10, p50, p90 = pred[:, 0], pred[:, 1], pred[:, 2]
 
@@ -90,18 +105,15 @@ def train_horizon(train_df: pd.DataFrame, test_df: pd.DataFrame, horizon: int) -
         f"RMSE p50={model_rmse:.3f}  80%-Intervall-Abdeckung={coverage_80:.1%}"
     )
 
-    ARTIFACTS_DIR.mkdir(exist_ok=True)
-    model.save_model(ARTIFACTS_DIR / f"xgb_h{horizon}.json")
-
-    return {
-        "horizon_hours": horizon,
-        "train_rows": len(train_h),
-        "test_rows": len(test_h),
-        "baseline_mae": baseline_mae,
-        "model_mae": model_mae,
-        "model_rmse": model_rmse,
-        "coverage_80pct": coverage_80,
-    }
+    result.update(
+        {
+            "baseline_mae": baseline_mae,
+            "model_mae": model_mae,
+            "model_rmse": model_rmse,
+            "coverage_80pct": coverage_80,
+        }
+    )
+    return result
 
 
 def main() -> None:
