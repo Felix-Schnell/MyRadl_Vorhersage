@@ -1,5 +1,5 @@
 {
-  "trained_at": "2026-10-26T08:45:13.327016+00:00",
+  "trained_at": "2026-12-07T12:56:45.680132+00:00",
   "horizons": [
     1,
     2,
@@ -40,75 +40,75 @@
   "results": [
     {
       "horizon_hours": 1,
-      "train_rows": 1368998,
-      "test_rows": 17848,
-      "baseline_mae": 0.1348050201703272,
-      "model_mae": 0.2856096953130729,
-      "model_rmse": 0.8637779602158107,
-      "coverage_80pct": 0.9370797848498431
+      "train_rows": 1661544,
+      "test_rows": 7800,
+      "baseline_mae": 0.08705128205128206,
+      "model_mae": 0.17768884991068776,
+      "model_rmse": 0.6090449437446551,
+      "coverage_80pct": 0.9620512820512821
     },
     {
       "horizon_hours": 2,
-      "train_rows": 1369736,
-      "test_rows": 17072,
-      "baseline_mae": 0.27302014995313967,
-      "model_mae": 0.4297368918226302,
-      "model_rmse": 1.0648191149065378,
-      "coverage_80pct": 0.9318181818181818
+      "train_rows": 1645178,
+      "test_rows": 6240,
+      "baseline_mae": 0.19663461538461538,
+      "model_mae": 0.3199749144446403,
+      "model_rmse": 0.8263236767169039,
+      "coverage_80pct": 0.944551282051282
     },
     {
       "horizon_hours": 3,
-      "train_rows": 1364224,
-      "test_rows": 16296,
-      "baseline_mae": 0.4107756504663721,
-      "model_mae": 0.5770439692184219,
-      "model_rmse": 1.231092388335283,
-      "coverage_80pct": 0.930473735886107
+      "train_rows": 1633453,
+      "test_rows": 5460,
+      "baseline_mae": 0.4086080586080586,
+      "model_mae": 0.5317288162830225,
+      "model_rmse": 1.1102328194219881,
+      "coverage_80pct": 0.9102564102564102
     },
     {
       "horizon_hours": 4,
-      "train_rows": 1368815,
-      "test_rows": 15520,
-      "baseline_mae": 0.5269974226804124,
-      "model_mae": 0.6823621429900216,
-      "model_rmse": 1.3424980181120434,
-      "coverage_80pct": 0.9298324742268042
+      "train_rows": 1648151,
+      "test_rows": 5460,
+      "baseline_mae": 0.5521978021978022,
+      "model_mae": 0.6814529476046814,
+      "model_rmse": 1.2754580216309752,
+      "coverage_80pct": 0.9009157509157509
     },
     {
       "horizon_hours": 6,
-      "train_rows": 1365650,
-      "test_rows": 13968,
-      "baseline_mae": 0.7211483390607102,
-      "model_mae": 0.8762116642173078,
-      "model_rmse": 1.546454282950534,
-      "coverage_80pct": 0.9245418098510882
+      "train_rows": 1657414,
+      "test_rows": 5460,
+      "baseline_mae": 0.8265567765567765,
+      "model_mae": 0.8823782198919873,
+      "model_rmse": 1.4641083951566671,
+      "coverage_80pct": 0.904029304029304
     },
     {
       "horizon_hours": 8,
-      "train_rows": 1360197,
-      "test_rows": 12416,
-      "baseline_mae": 0.8900612113402062,
-      "model_mae": 1.0244666744228639,
-      "model_rmse": 1.7055772088446484,
-      "coverage_80pct": 0.921875
+      "train_rows": 1640297,
+      "test_rows": 3900,
+      "baseline_mae": 0.8761538461538462,
+      "model_mae": 0.9673103981541518,
+      "model_rmse": 1.5239609226078032,
+      "coverage_80pct": 0.9158974358974359
     },
     {
       "horizon_hours": 10,
-      "train_rows": 1359388,
-      "test_rows": 10864,
-      "baseline_mae": 1.0137150220913107,
-      "model_mae": 1.1354006219227333,
-      "model_rmse": 1.8273095396809889,
-      "coverage_80pct": 0.9175257731958762
+      "train_rows": 1628598,
+      "test_rows": 2340,
+      "baseline_mae": 1.064957264957265,
+      "model_mae": 1.1330083932632056,
+      "model_rmse": 1.71509431258779,
+      "coverage_80pct": 0.9081196581196581
     },
     {
       "horizon_hours": 12,
-      "train_rows": 1360089,
-      "test_rows": 9312,
-      "baseline_mae": 1.1338058419243986,
-      "model_mae": 1.2408206662758416,
-      "model_rmse": 1.942020215448827,
-      "coverage_80pct": 0.9125859106529209
+      "train_rows": 1623889,
+      "test_rows": 3120,
+      "baseline_mae": 1.1974358974358974,
+      "model_mae": 1.2264625400018234,
+      "model_rmse": 1.8143512265223274,
+      "coverage_80pct": 0.9016025641025641
     }
   ]
 }
