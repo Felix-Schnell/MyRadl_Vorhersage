@@ -1,5 +1,5 @@
 {
-  "trained_at": "2026-12-21T10:21:35.067649+00:00",
+  "trained_at": "2026-12-28T11:03:26.497928+00:00",
   "horizons": [
     1,
     2,
@@ -40,75 +40,75 @@
   "results": [
     {
       "horizon_hours": 1,
-      "train_rows": 1738848,
-      "test_rows": 14058,
-      "baseline_mae": 0.08649879072414283,
-      "model_mae": 0.1726357340812683,
-      "model_rmse": 0.5659749987273446,
-      "coverage_80pct": 0.9610186370749751
+      "train_rows": 1810701,
+      "test_rows": 10153,
+      "baseline_mae": 0.042745986407958236,
+      "model_mae": 0.10379070043563843,
+      "model_rmse": 0.3747994164617529,
+      "coverage_80pct": 0.9737023539840441
     },
     {
       "horizon_hours": 2,
-      "train_rows": 1716236,
-      "test_rows": 13277,
-      "baseline_mae": 0.17631995179633952,
-      "model_mae": 0.2827259600162506,
-      "model_rmse": 0.7405642375888637,
-      "coverage_80pct": 0.9541312043383294
+      "train_rows": 1787309,
+      "test_rows": 10153,
+      "baseline_mae": 0.14764109130306313,
+      "model_mae": 0.23387418687343597,
+      "model_rmse": 0.5969181614394242,
+      "coverage_80pct": 0.9631635969664138
     },
     {
       "horizon_hours": 3,
-      "train_rows": 1696703,
-      "test_rows": 12496,
-      "baseline_mae": 0.27736875800256083,
-      "model_mae": 0.40250131487846375,
-      "model_rmse": 0.9051885307847148,
-      "coverage_80pct": 0.9495038412291933
+      "train_rows": 1768558,
+      "test_rows": 9372,
+      "baseline_mae": 0.22311139564660692,
+      "model_mae": 0.3153623342514038,
+      "model_rmse": 0.7260352652079174,
+      "coverage_80pct": 0.9602005975245412
     },
     {
       "horizon_hours": 4,
-      "train_rows": 1712962,
-      "test_rows": 11715,
-      "baseline_mae": 0.3797695262483995,
-      "model_mae": 0.5156382322311401,
-      "model_rmse": 1.0625827420498073,
-      "coverage_80pct": 0.9400768245838669
+      "train_rows": 1786379,
+      "test_rows": 9372,
+      "baseline_mae": 0.28627827571489545,
+      "model_mae": 0.3763802945613861,
+      "model_rmse": 0.8168266710550501,
+      "coverage_80pct": 0.9576397780623133
     },
     {
       "horizon_hours": 6,
-      "train_rows": 1721444,
-      "test_rows": 10934,
-      "baseline_mae": 0.5615511249314066,
-      "model_mae": 0.7154836654663086,
-      "model_rmse": 1.320831151814068,
-      "coverage_80pct": 0.9305835010060363
+      "train_rows": 1795641,
+      "test_rows": 7810,
+      "baseline_mae": 0.377336747759283,
+      "model_mae": 0.4684726595878601,
+      "model_rmse": 0.9166468090738639,
+      "coverage_80pct": 0.954033290653009
     },
     {
       "horizon_hours": 8,
-      "train_rows": 1706670,
-      "test_rows": 9372,
-      "baseline_mae": 0.6849125053350406,
-      "model_mae": 0.8538986444473267,
-      "model_rmse": 1.4802374747206553,
-      "coverage_80pct": 0.9317114810072556
+      "train_rows": 1778522,
+      "test_rows": 6248,
+      "baseline_mae": 0.47327144686299616,
+      "model_mae": 0.593260645866394,
+      "model_rmse": 1.0576697677264681,
+      "coverage_80pct": 0.9470230473751601
     },
     {
       "horizon_hours": 10,
-      "train_rows": 1695755,
-      "test_rows": 7810,
-      "baseline_mae": 0.8293213828425096,
-      "model_mae": 0.9978713393211365,
-      "model_rmse": 1.6456507408484653,
-      "coverage_80pct": 0.9270166453265045
+      "train_rows": 1766047,
+      "test_rows": 4686,
+      "baseline_mae": 0.5755441741357235,
+      "model_mae": 0.6884315609931946,
+      "model_rmse": 1.163945749047641,
+      "coverage_80pct": 0.9430217669654289
     },
     {
       "horizon_hours": 12,
-      "train_rows": 1696508,
-      "test_rows": 6248,
-      "baseline_mae": 0.9372599231754162,
-      "model_mae": 1.101671576499939,
-      "model_rmse": 1.765509137428425,
-      "coverage_80pct": 0.9230153649167734
+      "train_rows": 1766801,
+      "test_rows": 3124,
+      "baseline_mae": 0.720550576184379,
+      "model_mae": 0.8079537153244019,
+      "model_rmse": 1.326959075779636,
+      "coverage_80pct": 0.9254161331626121
     }
   ]
 }
